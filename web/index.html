@@ -1,0 +1,129 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PuppyPi 实时视觉语音验证台</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">PuppyPi Realtime VLM · PC Camera + Doubao Realtime</p>
+      <h1>实时视觉语音验证台</h1>
+      <p class="summary">当前页面先验证 PC 摄像头、麦克风、RTC 进房和对话通道。后续把视频源换成 PuppyPi 摄像头流，把对话结果映射为机器狗动作。</p>
+    </section>
+
+    <section class="live-grid">
+      <div class="panel video-panel">
+        <div class="panel-title">
+          <h2>摄像头预览</h2>
+          <span id="mediaState" class="pill">未启动</span>
+        </div>
+        <video id="preview" autoplay playsinline muted></video>
+        <canvas id="captureCanvas" class="hidden"></canvas>
+        <div class="device-grid">
+          <label>摄像头
+            <select id="cameraSelect"></select>
+          </label>
+          <label>麦克风
+            <select id="micSelect"></select>
+          </label>
+        </div>
+        <div class="mic-meter-card">
+          <div class="mic-meter-head">
+            <b>麦克风检测</b>
+            <span id="micLevelText">未启动</span>
+          </div>
+          <div class="meter-track">
+            <div id="micLevelBar" class="meter-fill"></div>
+          </div>
+          <div class="mic-meter-meta">
+            <span>RMS: <b id="micRms">-</b></span>
+            <span>Peak: <b id="micPeak">-</b></span>
+            <span>状态: <b id="micVoiceState">-</b></span>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="startMediaBtn">启动摄像头/麦克风</button>
+          <button id="captureOnceBtn" disabled>截图一次</button>
+          <button id="startUploadBtn" disabled>开始低频上传</button>
+          <button id="stopUploadBtn" disabled>停止上传</button>
+        </div>
+      </div>
+
+      <div class="panel chat-panel">
+        <div class="panel-title">
+          <h2>对话栏</h2>
+          <span id="dialogState" class="pill">未开始</span>
+        </div>
+        <p class="hint">这里同时支持语音通话入口和文本对话。点击“开始对话”会按配置自动尝试加入 RTC 房间。</p>
+        <div id="chatMessages" class="chat-messages">
+          <div class="bubble assistant">你好，我是 PuppyPi 的实时对话验证台。你可以一边看摄像头画面，一边在这里对话。</div>
+        </div>
+        <div class="chat-input-row">
+          <input id="chatText" placeholder="输入文字，例如：你能看到我吗？或者：让机器狗往前走一步" />
+          <button id="sendTextBtn">发送</button>
+          <button id="startDialogBtn">开始对话</button>
+          <button id="stopDialogBtn" class="danger" disabled>停止对话</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid lower-grid">
+      <div class="panel">
+        <h2>采集参数</h2>
+        <label>抽帧 FPS
+          <input id="frameFps" type="number" min="0.2" max="5" step="0.2" value="1" />
+        </label>
+        <label>JPEG 质量
+          <input id="jpegQuality" type="number" min="0.2" max="1" step="0.05" value="0.75" />
+        </label>
+        <label>音频切片秒数
+          <input id="audioSliceSec" type="number" min="1" max="10" step="1" value="3" />
+        </label>
+        <div class="stats">
+          <div><b id="frameCount">0</b><span>上传帧</span></div>
+          <div><b id="audioCount">0</b><span>音频片段</span></div>
+          <div><b id="lastLatency">-</b><span>最近耗时</span></div>
+        </div>
+      </div>
+
+      <div class="panel rtc-panel">
+        <div class="panel-title">
+          <h2>豆包实时对话 / 火山 RTC</h2>
+          <span id="rtcState" class="pill">未连接</span>
+        </div>
+        <p class="hint">RTC 参数从 <code>config/doubao_rtc_config.json</code> 读取，页面不再输入 AppID、RoomID、UserID 和 Token。</p>
+        <div id="rtcConfigSummary" class="config-summary">正在读取 RTC 配置...</div>
+        <div class="controls compact-controls">
+          <button id="loadRtcSdkBtn">加载 RTC SDK</button>
+          <button id="joinRtcBtn">加入 RTC 房间</button>
+          <button id="leaveRtcBtn" class="danger" disabled>离开房间</button>
+        </div>
+        <div id="remoteVideos" class="remote-grid"></div>
+      </div>
+
+      <div class="panel wide">
+        <h2>动作 JSON 通道</h2>
+        <p>这个通道用于后续接豆包 Function Calling：模型输出动作意图，本地服务收到后再转发给 PuppyPi 执行。</p>
+        <textarea id="mockAction" rows="6">{
+  "reply": "我看到画面正常，后续可以接入豆包实时视觉语音。",
+  "action": {
+    "type": "motion",
+    "name": "stop",
+    "duration_sec": 0
+  }
+}</textarea>
+        <button id="sendMockActionBtn">发送模拟动作 JSON 到本地服务</button>
+      </div>
+
+      <div class="panel wide log-panel">
+        <h2>日志</h2>
+        <pre id="log"></pre>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

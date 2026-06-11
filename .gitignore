@@ -1,0 +1,44 @@
+# Sensitive local configuration
+config/doubao_rtc_config.json
+config/*secret*
+config/*token*
+config/*.local.json
+
+# Documents that may contain private deployment notes or tokens
+*.md
+docs/*.md
+**/*.md
+
+# Runtime captures and received robot camera frames
+captures/
+puppypi_camera_bridge/received_frames/
+
+# Python cache and local runtime output
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.log
+*.jsonl
+
+# Media generated during tests
+*.webm
+*.wav
+*.mp3
+*.mp4
+*.avi
+*.mov
+
+# Large or local ML artifacts
+LocateAnything/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,77 @@
+{
+  "sdk_url": "/vendor/vertc/index.min.js",
+  "app_id": "YOUR_RTC_APP_ID",
+  "room_id": "YOUR_RTC_ROOM_ID",
+  "user_id": "YOUR_RTC_USER_ID",
+  "token": "",
+  "auto_join_rtc_on_dialog_start": true,
+  "auto_start_voice_chat_on_dialog_start": true,
+  "auto_stop_voice_chat_on_dialog_stop": true,
+  "volcengine": {
+    "access_key_id": "",
+    "secret_access_key": "",
+    "region": "cn-north-1",
+    "service": "rtc",
+    "endpoint": "https://rtc.volcengineapi.com",
+    "api_version": "2024-12-01"
+  },
+  "voice_chat": {
+    "enabled": true,
+    "task_id": "",
+    "agent_user_id": "",
+    "welcome_message": "你好，我在。",
+    "start_body": {
+      "AgentConfig": {
+        "AnsMode": 3,
+        "EnableConversationStateCallback": true,
+        "UserId": "YOUR_AGENT_USER_ID",
+        "TargetUserId": [
+          "YOUR_TARGET_USER_ID"
+        ],
+        "WelcomeMessage": "你好，我在。"
+      },
+      "Config": {
+        "InterruptMode": 0,
+        "ASRConfig": {
+          "Provider": "volcano",
+          "ProviderParams": {
+            "Mode": "bigmodel",
+            "AppId": "YOUR_ASR_APP_ID",
+            "Cluster": "volcengine_streaming_common",
+            "AccessToken": ""
+          },
+          "VADConfig": {
+            "SilenceTime": 600
+          },
+          "VolumeGain": 1.0
+        },
+        "TTSConfig": {
+          "Provider": "volcano",
+          "ProviderParams": {
+            "app": {
+              "appid": "",
+              "token": "",
+              "cluster": "volcano_tts"
+            },
+            "audio": {
+              "voice_type": "zh_female_wanqudashu_moon_bigtts"
+            }
+          }
+        },
+        "LLMConfig": {
+          "Mode": "ArkV3",
+          "EndPointId": "",
+          "VisionConfig": {
+            "Enable": true
+          },
+          "SystemMessages": [
+            "你是 PuppyPi 机器狗的实时语音助手。",
+            "回答要简短自然，优先用中文。",
+            "如果用户要求机器狗运动，请用简洁语言确认。",
+            "当用户说“打招呼”“给大家打个招呼”或类似请求时，请用一句简短自我介绍回应：大家好，我是 PuppyPi 智能视觉机器狗，很高兴见到大家。"
+          ]
+        }
+      }
+    }
+  }
+}

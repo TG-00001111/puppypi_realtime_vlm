@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PuppyPi 摄像头 RTC 验证</title>
+  <link rel="stylesheet" href="./puppypi_camera_rtc.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">PuppyPi Realtime VLM</p>
+        <h1>PuppyPi 摄像头接入豆包实时对话</h1>
+        <p class="sub">
+          这个页面不使用 PC 摄像头，而是读取 PuppyPi 上传到 PC 的最新画面，
+          绘制到 canvas 后通过 RTC 发布给 AI 智能体。
+        </p>
+      </div>
+      <div class="status-pill" id="statusPill">未连接</div>
+    </section>
+
+    <section class="grid">
+      <article class="card video-card">
+        <div class="card-head">
+          <div>
+            <h2>PuppyPi 画面</h2>
+            <p>默认读取本机接收服务：<code>http://127.0.0.1:8877/latest</code></p>
+          </div>
+          <div class="mini-stat">
+            <strong id="frameCount">0</strong>
+            <span>帧</span>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>图片源 URL</span>
+          <input id="imageUrl" value="http://127.0.0.1:8877/latest" />
+        </label>
+
+        <div class="canvas-wrap">
+          <canvas id="puppyCanvas" width="640" height="480"></canvas>
+          <div class="canvas-empty" id="canvasEmpty">等待 PuppyPi 画面...</div>
+        </div>
+
+        <div class="actions">
+          <button id="startPuppyVideoBtn">启动 PuppyPi 画面</button>
+          <button id="stopPuppyVideoBtn" class="secondary">停止画面</button>
+          <button id="snapshotBtn" class="secondary">刷新一帧</button>
+        </div>
+      </article>
+
+      <article class="card dialog-card">
+        <div class="card-head">
+          <div>
+            <h2>实时对话</h2>
+            <p>先确认左侧画面刷新，再加入 RTC 并开始对话。</p>
+          </div>
+        </div>
+
+        <div class="rtc-actions">
+          <button id="loadSdkBtn">加载 RTC SDK</button>
+          <button id="joinRtcBtn">加入 RTC 房间</button>
+          <button id="startDialogBtn">开始对话</button>
+          <button id="stopDialogBtn" class="danger">停止对话</button>
+          <button id="leaveRtcBtn" class="secondary">离开房间</button>
+        </div>
+
+        <div class="chat-panel">
+          <div class="chat-head">
+            <h3>对话记录</h3>
+            <button id="clearChatBtn" class="secondary small">清空对话</button>
+          </div>
+          <div id="chatMessages" class="chat-messages" aria-live="polite">
+            <div class="chat-empty">开始对话后，你说的话和 AI 的回复会出现在这里。</div>
+          </div>
+        </div>
+
+        <div class="device-panel">
+          <label class="field">
+            <span>麦克风设备</span>
+            <select id="micSelect"></select>
+          </label>
+          <div class="actions compact">
+            <button id="refreshMicsBtn" class="secondary">刷新麦克风</button>
+            <button id="switchMicBtn">切换麦克风并上行</button>
+          </div>
+          <p id="micStatus" class="device-status">等待枚举麦克风设备...</p>
+        </div>
+
+        <div class="hint">
+          启动后可以问：“你看到的画面里有什么？” 如果 AI 只能听到声音但看不到画面，
+          请把日志里 <code>external video</code> 相关信息发给我，我们再对齐 SDK 方法签名。
+        </div>
+
+        <div class="state-box">
+          <h3>RTC 配置</h3>
+          <pre id="rtcState">等待加载...</pre>
+        </div>
+      </article>
+    </section>
+
+    <section class="card log-card">
+      <div class="card-head">
+        <h2>日志</h2>
+        <button id="clearLogBtn" class="secondary small">清空</button>
+      </div>
+      <pre id="log"></pre>
+    </section>
+  </main>
+
+  <script src="./puppypi_camera_rtc.js"></script>
+</body>
+</html>
