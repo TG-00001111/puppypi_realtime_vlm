@@ -31,7 +31,6 @@ __pycache__/
 
 # Large or local ML artifacts
 LocateAnything/
-*.pt
 *.pth
 *.onnx
 *.engine
